@@ -1,5 +1,7 @@
+import torch
 from torch import nn
 from torchvision import models
+from torchvision.models.googlenet import BasicConv2d, Inception, InceptionAux
 
 
 RESNETS = {
@@ -8,6 +10,28 @@ RESNETS = {
     (101, 64): (models.resnet101, models.ResNet101_Weights.IMAGENET1K_V1),
     (50, 128): (models.wide_resnet50_2, None),
 }
+
+
+def adaptive_avg_pool4(features):
+    """Pool using the same floor/ceil bin boundaries as adaptive_avg_pool2d."""
+    for dimension in (-2, -1):
+        length = features.size(dimension)
+        bins = []
+        for index in range(4):
+            start = index * length // 4
+            end = ((index + 1) * length + 3) // 4
+            bins.append(features.narrow(dimension, start, end - start).mean(dim=dimension))
+        features = torch.stack(bins, dim=dimension)
+    return features
+
+
+class MPSCompatibleInceptionAux(InceptionAux):
+    def forward(self, features):
+        if features.device.type != "mps" or all(length % 4 == 0 for length in features.shape[-2:]):
+            return super().forward(features)
+        features = self.conv(adaptive_avg_pool4(features)).flatten(1)
+        features = self.fc1(features).relu_()
+        return self.fc2(self.dropout(features))
 
 
 def model_factory(config):
@@ -35,7 +59,8 @@ def build_model(config, category_count, load_pretrained=True):
     if config.model == "googlenet":
         use_aux = config.aux_weight != 0
         model = factory(weights=weights, aux_logits=use_aux or weights is not None,
-                        transform_input=config.pretrained, init_weights=False)
+                        transform_input=config.pretrained, init_weights=False,
+                        blocks=[BasicConv2d, Inception, MPSCompatibleInceptionAux])
         if use_aux:
             for aux in (model.aux1, model.aux2):
                 aux.fc2 = nn.Linear(aux.fc2.in_features, category_count)

@@ -27,6 +27,7 @@ python -m traffic_signs_torch summarize
 - 使用与 Paddle 版一致的 `split_v1.json` 算法、类别顺序、整图缩放补边、增强和指标。可以把旧的 `split_v1.json` 复制到 `outputs/` 进行核对；数据内容或划分不一致会直接报错。
 - `python -m traffic_signs_torch list` 列出实验名。按验证集 Macro-F1 选最佳轮次，同分时比较 Top-1；先跑本项目自己的 baseline，再跑单因素对照。不要将 Paddle 指标混入实验差值。
 - torchvision 的 GoogLeNet 没有可用的预训练辅助分类头。训练时保留两个辅助损失（各乘 `0.3`），评估时只用主输出。两个完整辅助头都放进分类头参数组，因此冻结主干或降低主干学习率时，辅助头仍能正常学习；这与 Paddle 版只把三个最终线性层作为分类头的定义不同。
+- 在 MPS 上，GoogLeNet 辅助头遇到 `14×14 → 4×4` 这类不能整除的池化时，使用等价的分块平均。前向和反向仍在 GPU 上运行，不需要调整输入尺寸或关闭辅助头。
 - 每次运行保存到 `outputs/runs/<实验名>/<运行编号>/`，包含 `config.json`、`history.csv`、`validation_per_class.csv`、`summary.json` 和 `best.pt`。`best.pt` 仅保存最佳模型权重，不用于中断续训。
 - `python -m traffic_signs_torch replay` 根据完整的固定学习率 40 轮记录回放前 20 轮成绩和早停；回放选出的轮次只有恰好是全程最佳时才有对应的 `best.pt`。
 
