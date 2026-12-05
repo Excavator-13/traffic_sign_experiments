@@ -1,4 +1,6 @@
 .DS_Store
+/.venv/
+/outputs/
 archive(5).zip
 /annotations.csv
 /10928122.ipynb

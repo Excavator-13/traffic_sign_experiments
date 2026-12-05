@@ -10,8 +10,12 @@ from typing import Dict, List, Tuple
 from zipfile import ZipFile
 
 
-ARCHIVE = Path("/home/aistudio/data/data107275/archive(5).zip")
-OUTPUT = Path("/home/aistudio/work/traffic_signs")
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_AISTUDIO_ARCHIVE = Path("/home/aistudio/data/data107275/archive(5).zip")
+_AISTUDIO_WORK = Path("/home/aistudio/work")
+
+ARCHIVE = _AISTUDIO_ARCHIVE if _AISTUDIO_ARCHIVE.is_file() else _PROJECT_ROOT / "archive(5).zip"
+OUTPUT = _AISTUDIO_WORK / "traffic_signs" if _AISTUDIO_WORK.is_dir() else _PROJECT_ROOT / "outputs"
 SPLIT_SEED = 42
 SPLIT_VERSION = 1
 SPLIT_NAMES = ("train", "val", "test")
