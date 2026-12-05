@@ -10,3 +10,4 @@
 | 原始 TSRD 预检 | [预检报告](../analyses/2026-12-05-original-tsrd-check/report.md)，归档片段可按文档从发布源获取 | 本地报告，输入片段位于临时目录 | 未核验 |
 | 近重复初筛 | [初筛报告](../analyses/2026-12-05-near-duplicate-screen/report.md)与复核脚本 | 本地文件 | 未核验 |
 | 清洗版数据 | `outputs/tsrd_clean/` 下的 ZIP、划分和分类统计，见[清洗版记录](../analyses/2026-12-05-near-duplicate-screen/report.md#清洗版数据) | 本地生成，可由原包重建 | 未核验 |
+| 清洗版 ResNet-50 基线 | 本地 `outputs/tsrd_clean/runs/resnet_baseline/20261205T130122133737Z-_1vqy3j0/` 中的 `summary.json`、`config.json`、`history.csv`、`validation_per_class.csv`、`best.pdparams`。见[跑次记录](../runs/20261205T130122133737Z-_1vqy3j0/summary.md) | 已从原实例提取，2026-12-05 五个文件的 SHA-256 均与原实例一致 | 保有本地与原实例副本 |
