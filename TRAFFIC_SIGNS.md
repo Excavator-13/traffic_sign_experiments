@@ -1,5 +1,7 @@
 # 中国交通标识整图分类
 
+> 2026-12-05，首轮因跨集合图片重复暂停。以下保留原协议与配置，当前任务和审计见 [RESEARCH.md](RESEARCH.md)。
+
 ## 环境与依赖
 
 `requirements.txt` 用于主实验（`traffic_sign_experiments.ipynb` 和 `traffic_signs/`），按 AI Studio 导出的 `pip` 清单固定 PaddlePaddle、NumPy、Pillow 和 Paddle 的 Protobuf 兼容版本。`conda` 清单记录的是 `/opt/conda` 的 Python 3.6.3 基础环境，不能据此认定 Notebook 内核版本。在 Notebook 内运行 `import sys; print(sys.executable, sys.version)` 可确认实际环境。

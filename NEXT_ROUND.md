@@ -1,6 +1,8 @@
 # 交通标识实验交接
 
-首轮执行方式见 [TRAFFIC_SIGNS.md](TRAFFIC_SIGNS.md)。这份文件是换对话时的续做入口；先收齐首轮结果，再决定新增组合。
+> 2026-12-05，首轮因跨集合图片重复暂停。以下为原实验交接，当前任务和恢复条件见 [RESEARCH.md](RESEARCH.md)。
+
+首轮执行方式见 [TRAFFIC_SIGNS.md](TRAFFIC_SIGNS.md)。原计划是收齐首轮结果后再决定新增组合。
 
 ## 已确定的约束
 
