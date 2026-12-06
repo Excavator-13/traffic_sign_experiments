@@ -2,7 +2,7 @@
 
 当前进度以[研究状态](research/state.md)为准。组员各自在本机使用 PaddlePaddle，运行方法见[本机指南](FIRST_ROUND_GUIDE.md)。两组首批基线先在同一训练环境完成，后续分工按配对方式安排。
 
-首批基线已完成。首轮分工前先做[训练图限长与验证缓存对照](research/phases/P02/resize-guide.md)，再据结果确定首轮使用的数据输入方式。
+首批基线已完成。首轮分工统一启用训练图长边 448 和原验证图的预处理缓存。ResNet-50 的同输入参照是 [T003 全量微调](research/runs/20261206T122906040412Z-ixorcsoh/summary.md)，比较时先对齐前 20 轮。
 
 ## 实验顺序
 
