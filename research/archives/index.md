@@ -13,3 +13,4 @@
 | 清洗版 ResNet-50 基线 | 本地 `outputs/tsrd_clean/runs/resnet_baseline/20261205T130122133737Z-_1vqy3j0/` 中的 `summary.json`、`config.json`、`history.csv`、`validation_per_class.csv`、`best.pdparams`。见[跑次记录](../runs/20261205T130122133737Z-_1vqy3j0/summary.md) | 已从原实例提取，2026-12-05 五个文件的 SHA-256 均与原实例一致 | 保有本地与原实例副本 |
 | 冻结主干 20 轮 | 本地 `outputs/tsrd_clean/runs/resnet_freeze_backbone/20261206T083010690893Z-iwxpq2va/`，见[跑次记录](../runs/20261206T083010690893Z-iwxpq2va/summary.md) | 已从 RTX 3080 实例提取，2026-12-06 五个文件的 SHA-256 均与实例一致 | 保有本地与实例副本 |
 | 冻结主干 40 轮 | 本地 `outputs/tsrd_clean/runs/resnet_freeze_backbone_epochs_40/20261206T083756881089Z-jpr2yu7g/`，见[跑次记录](../runs/20261206T083756881089Z-jpr2yu7g/summary.md) | 已从 RTX 3080 实例提取，2026-12-06 五个文件的 SHA-256 均与实例一致 | 保有本地与实例副本 |
+| 十二生肖固定划分 | 本地 `signs/` 输入及 `outputs/zodiac/` 派生产物，身份与重建命令见[数据报告](../analyses/2026-12-06-zodiac-dataset/report.md) | 本地可用，未封存 | 未核验 |

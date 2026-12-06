@@ -28,6 +28,8 @@ def main():
     train_parser.add_argument("name", choices=sorted(EXPERIMENTS), metavar="EXPERIMENT")
     train_parser.add_argument("--seed", type=int)
     train_parser.add_argument("--no-progress", action="store_true")
+    train_parser.add_argument("--adaptive-budget", action="store_true",
+                              help="Check validation improvement at 20 and 40 epochs, with a 60-epoch limit")
     add_options(train_parser, archive=True, device=True)
     commands.add_parser("list", help="List available experiment names")
     add_options(commands.add_parser("summarize", help="Write comparison.csv"))
@@ -58,7 +60,8 @@ def main():
             smoke(args.archive, args.output, args.device, check_ablations=args.check_ablations,
                   pretrained=args.pretrained)
         elif args.command == "run":
-            run(args.name, args.archive, args.output, args.device, seed=args.seed, progress=not args.no_progress)
+            run(args.name, args.archive, args.output, args.device, seed=args.seed,
+                progress=not args.no_progress, adaptive_budget=args.adaptive_budget)
         elif args.command == "test":
             print(json.dumps(evaluate_test(args.run_dir, args.archive, args.output, args.device)))
         elif args.command == "predict":

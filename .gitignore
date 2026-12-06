@@ -1,6 +1,7 @@
 .DS_Store
 /.venv/
 /outputs/
+/signs/
 archive(5).zip
 /annotations.csv
 /10928122.ipynb
@@ -8,4 +9,3 @@ archive(5).zip
 /dataset.py
 /googlenet.py
 /resnet.py
-/FIRST_ROUND_GUIDE.md

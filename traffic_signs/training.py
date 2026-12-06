@@ -16,7 +16,10 @@ from PIL import Image, ImageEnhance, ImageOps
 
 from .configs import BASELINES, EXPERIMENTS, Config, reference_for
 from .data import ARCHIVE, OUTPUT, load_index, write_json
-from .metrics import classification_report, selection_key
+from .metrics import (
+    BUDGET_GATES, BUDGET_LIMIT, BUDGET_THRESHOLD, BUDGET_WINDOW,
+    budget_decision, classification_report, selection_key,
+)
 
 
 MEAN = np.array([0.485, 0.456, 0.406], dtype="float32")
@@ -286,10 +289,12 @@ def smoke(archive=ARCHIVE, output=OUTPUT, device=None, check_ablations=False):
             del model, optimizer, scheduler
 
 
-def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progress=True):
+def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progress=True, adaptive_budget=False):
     config = EXPERIMENTS[name]
     if seed is not None:
         config = replace(config, seed=seed)
+    if adaptive_budget:
+        config = replace(config, epochs=BUDGET_LIMIT)
     index = load_index(archive, output)
     device = select_device(device)
     seed_all(config.seed)
@@ -310,6 +315,12 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
         "paddle": paddle.__version__,
         "device": device,
     }
+    budget_checks = []
+    if adaptive_budget:
+        metadata["adaptive_budget"] = {
+            "gates": list(BUDGET_GATES), "limit": BUDGET_LIMIT, "window": BUDGET_WINDOW,
+            "metric": "macro_f1", "threshold": BUDGET_THRESHOLD,
+        }
     write_json(directory / "config.json", metadata)
     print(f"{name}: {device}, outputs in {directory}", flush=True)
     best, best_classes, history = None, None, []
@@ -359,9 +370,17 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
             if scheduler is not None:
                 scheduler.step()
 
+            if adaptive_budget and epoch in BUDGET_GATES:
+                decision = budget_decision(history)
+                budget_checks.append(decision)
+                write_json(directory / "budget_checks.json", budget_checks)
+                if not decision["continue"]:
+                    break
+
     write_csv(directory / "validation_per_class.csv", best_classes)
     write_json(directory / "summary.json", {
         **metadata, "best": best, "epochs_ran": len(history),
+        **({"budget_checks": budget_checks} if adaptive_budget else {}),
         "epoch_20": history[19] if len(history) >= 20 else None,
         "best_first_20": max(history[:20], key=selection_key) if len(history) >= 20 else None,
     })

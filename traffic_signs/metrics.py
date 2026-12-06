@@ -1,4 +1,20 @@
 from collections import Counter
+from statistics import mean
+
+
+BUDGET_LIMIT = 60
+BUDGET_GATES = (20, 40)
+BUDGET_WINDOW = 5
+BUDGET_THRESHOLD = 0.01
+
+
+def budget_decision(history):
+    epoch = len(history)
+    previous = mean(row["macro_f1"] for row in history[-2 * BUDGET_WINDOW:-BUDGET_WINDOW])
+    recent = mean(row["macro_f1"] for row in history[-BUDGET_WINDOW:])
+    improvement = round(recent - previous, 12)
+    return {"epoch": epoch, "previous_mean": previous, "recent_mean": recent,
+            "improvement": improvement, "continue": improvement > BUDGET_THRESHOLD}
 
 
 def selection_key(scores):

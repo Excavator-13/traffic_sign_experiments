@@ -96,7 +96,20 @@ def load_index(archive, output=OUTPUT):
             raise ValueError(f"Expected one annotations.csv in {archive}, found {len(candidates)}")
         annotation = candidates[0]
         labels, rows = read_annotations(zipped.read(annotation))
-        image_dir = PurePosixPath(annotation.filename).parent / "images"
+        dataset_dir = PurePosixPath(annotation.filename).parent
+        split_member = str(dataset_dir / "splits.json")
+        supplied_splits = split_member in zipped.namelist()
+        splits = json.loads(zipped.read(split_member)) if supplied_splits else stratified_split(labels)
+        if supplied_splits:
+            if not isinstance(splits, dict) or set(splits) != set(SPLIT_NAMES):
+                raise ValueError("splits.json must define train, val and test")
+            if any(not isinstance(names, list) or not names
+                   or any(not isinstance(name, str) for name in names) for names in splits.values()):
+                raise ValueError("Each supplied split must be a nonempty list of image names")
+            assigned = [name for names in splits.values() for name in names]
+            if len(assigned) != len(labels) or set(assigned) != set(labels):
+                raise ValueError("splits.json must assign every annotated image exactly once")
+        image_dir = dataset_dir / "images"
         members = {}
         for info in files:
             path = PurePosixPath(info.filename)
@@ -114,10 +127,9 @@ def load_index(archive, output=OUTPUT):
         digest.update(json.dumps([name, label, info.CRC, info.file_size]).encode("ascii"))
 
     categories = sorted(set(labels.values()))
-    splits = stratified_split(labels)
     manifest = {
         "version": SPLIT_VERSION,
-        "seed": SPLIT_SEED,
+        "seed": None if supplied_splits else SPLIT_SEED,
         "data_id": digest.hexdigest(),
         "categories": categories,
         "splits": {split: [[name, labels[name]] for name in names] for split, names in splits.items()},

@@ -19,7 +19,10 @@ from torch.nn import functional as functional
 from .configs import BASELINES, EXPERIMENTS, Config, reference_for
 from .data import OUTPUT, load_index, write_json
 from .images import loader, preprocess
-from .metrics import classification_report, selection_key
+from .metrics import (
+    BUDGET_GATES, BUDGET_LIMIT, BUDGET_THRESHOLD, BUDGET_WINDOW,
+    budget_decision, classification_report, selection_key,
+)
 from .models import build_model, classifier_modules, pretrained_weights, set_train_mode
 
 
@@ -206,10 +209,12 @@ def train_epoch(model, optimizer, batches, config, weights, device, epoch_label,
     return loss_sum / sample_count
 
 
-def run(name, archive, output=OUTPUT, device=None, *, seed=None, progress=True):
+def run(name, archive, output=OUTPUT, device=None, *, seed=None, progress=True, adaptive_budget=False):
     config = EXPERIMENTS[name]
     if seed is not None:
         config = replace(config, seed=seed)
+    if adaptive_budget:
+        config = replace(config, epochs=BUDGET_LIMIT)
     index = load_index(archive, output)
     if not index.samples["val"]:
         raise ValueError("Training requires a nonempty validation split")
@@ -230,6 +235,12 @@ def run(name, archive, output=OUTPUT, device=None, *, seed=None, progress=True):
         "device": str(device), "experiment": name, "reference": reference_for(name),
         "config": asdict(config), "split_id": index.split_id, "categories": index.labels,
     }
+    budget_checks = []
+    if adaptive_budget:
+        metadata["adaptive_budget"] = {
+            "gates": list(BUDGET_GATES), "limit": BUDGET_LIMIT, "window": BUDGET_WINDOW,
+            "metric": "macro_f1", "threshold": BUDGET_THRESHOLD,
+        }
     write_json(directory / "config.json", metadata)
     print(f"{name}: {device}, outputs in {directory}", flush=True)
     best, best_classes, history = None, None, []
@@ -257,9 +268,17 @@ def run(name, archive, output=OUTPUT, device=None, *, seed=None, progress=True):
             if scheduler is not None:
                 scheduler.step()
 
+            if adaptive_budget and epoch in BUDGET_GATES:
+                decision = budget_decision(history)
+                budget_checks.append(decision)
+                write_json(directory / "budget_checks.json", budget_checks)
+                if not decision["continue"]:
+                    break
+
     write_csv(directory / "validation_per_class.csv", best_classes)
     write_json(directory / "summary.json", {
         **metadata, "best": best, "epochs_ran": len(history),
+        **({"budget_checks": budget_checks} if adaptive_budget else {}),
         "epoch_20": history[19] if len(history) >= 20 else None,
         "best_first_20": max(history[:20], key=selection_key) if len(history) >= 20 else None,
     })
