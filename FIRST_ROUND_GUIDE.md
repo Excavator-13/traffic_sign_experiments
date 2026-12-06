@@ -1,13 +1,20 @@
 # 十二生肖首轮实验本机指南
 
-各自在本机使用 PaddlePaddle 训练，统一从 [首轮 Notebook](traffic_sign_experiments.ipynb) 开跑。先向组长领取同一版代码、已清理的 `zodiac_300.zip` 和分工编号。
+各自在本机使用 PaddlePaddle 训练，统一从 [首轮 Notebook](traffic_sign_experiments.ipynb) 开跑。先向组长确认代码版本和分工编号。
 
 首轮分工实验统一启用训练图长边 448 和原验证图的预处理缓存。模型输入为 224×224。数据输入的对照证据见 [T003](research/runs/20261206T122906040412Z-ixorcsoh/summary.md)。
 
-## 1. 准备环境和数据
+## 1. 准备数据和环境
+
+从发布页下载并解压原始数据，让项目根目录下的 `signs/` 直接包含 `train/`、`valid/` 和 `test/`。如果解压到别的位置，把命令中的 `signs` 换成包含这三个目录的路径。[AI Studio 原数据下载页](https://aistudio.baidu.com/datasetdetail/68755)
+
+在项目根目录运行以下命令。脚本只用 Python 标准库，按固定清单复制样本、校验每张原图并生成 `outputs/zodiac/zodiac_300.zip`。如果遇到缺文件或哈希不一致，把报错发给组长。已领取组长提供的固定 ZIP 时，直接把它放在同一输出路径即可。
+
+```sh
+python research/analyses/2026-12-06-zodiac-dataset/repack.py signs outputs/zodiac
+```
 
 - 使用全组约定的 **PaddlePaddle 2.4.0**。原项目的 [依赖说明](requirements.txt)对应 Python 3.9、Linux x86_64 和 NVIDIA CUDA 11.7 环境。CPU 环境使用对应的 Paddle CPU 包。无法安装该版本时，先把系统、芯片和报错发给组长统一处理。
-- 将数据包放在 `outputs/zodiac/zodiac_300.zip`，先按[数据报告](research/analyses/2026-12-06-zodiac-dataset/report.md)核对 SHA-256。包内带固定划分，所有人直接使用这份包。
 - 从项目根目录，用装有 PaddlePaddle 的同一 Python 环境启动 Jupyter。需要安装 Jupyter 时，执行下面的命令。首次训练需要加载 ImageNet 权重。
 
 ```sh
