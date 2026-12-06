@@ -1,7 +1,7 @@
 # 交通标识与十二生肖的原图处理量
 
 - 任务关联：P02-T003
-- 数据：本地 `outputs/tsrd_clean/tsrd_clean.zip` 和 `outputs/zodiac/zodiac_300.zip`。清洗版交通标识 ZIP 在实例副本删除前已回收到本地并核对 SHA-256，见[产物索引](../../archives/index.md)。划分见[交通标识数据报告](../2026-12-05-near-duplicate-screen/report.md#清洗版数据)和[十二生肖数据报告](../2026-12-06-zodiac-dataset/report.md)。
+- 数据：统计时读取本地 `outputs/tsrd_clean/tsrd_clean.zip` 和 `outputs/zodiac/zodiac_300.zip`。清洗版交通标识 ZIP 在实例副本删除前已回收到本地并核对 SHA-256，本地副本在统计结束后删除，见[产物索引](../../archives/index.md)。划分见[交通标识数据报告](../2026-12-05-near-duplicate-screen/report.md#清洗版数据)和[十二生肖数据报告](../2026-12-06-zodiac-dataset/report.md)。
 - 方法：用 `traffic_signs.data.load_index` 读取两个原始 ZIP 的划分。遍历训练与验证成员，用 Pillow 读取原图宽、高并相乘。每张图按每轮读取一次计。复算使用 Pillow 12.3.0。
 
 | 每轮训练与验证 | 清洗版交通标识 | 十二生肖 | 生肖倍数 |
