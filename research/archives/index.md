@@ -4,13 +4,16 @@
 
 | 对象 | 内容和位置 | 保存状态 | 备份 |
 | --- | --- | --- | --- |
-| `split_v1` 输入 | 根目录的 `archive(5).zip`，本地 manifest 为 `pytorch/outputs/split_v1.json`。身份与复核命令见[审计报告](../analyses/2026-12-05-split-v1-audit/report.md) | 本地存在 | 未核验 |
+| `split_v1` 输入 | 本地 `outputs/tsrd_clean/archive(5).zip`，本地 manifest 为 `pytorch/outputs/split_v1.json`。身份与复核命令见[审计报告](../analyses/2026-12-05-split-v1-audit/report.md) | 2026-12-06 从 RTX 3080 实例回收，SHA-256 与实例一致后删除该实例副本 | 其他副本未核验 |
 | 首轮已回传跑次 | `outputs/runs/`，具体 ID 见[跑次表](../analyses/2026-12-05-split-v1-audit/report.md#已回传跑次)。每个跑次有 `config.json`、`summary.json`、`history.csv` 和 `validation_per_class.csv` | 本地存在，四个跑次的权重未见于回传目录 | 组员端权重、其他跑次与备份未核验 |
 | 数据泄露审计 | [审计报告](../analyses/2026-12-05-split-v1-audit/report.md)及其中的复核命令 | 本地文档 | 未核验 |
 | 原始 TSRD 预检 | [预检报告](../analyses/2026-12-05-original-tsrd-check/report.md)，归档片段可按文档从发布源获取 | 本地报告，输入片段位于临时目录 | 未核验 |
 | 近重复初筛 | [初筛报告](../analyses/2026-12-05-near-duplicate-screen/report.md)与复核脚本 | 本地文件 | 未核验 |
-| 清洗版数据 | `outputs/tsrd_clean/` 下的 ZIP、划分和分类统计，见[清洗版记录](../analyses/2026-12-05-near-duplicate-screen/report.md#清洗版数据) | 本地生成，可由原包重建 | 未核验 |
+| 清洗版数据 | 本地 `outputs/tsrd_clean/tsrd_clean.zip`，重建见[清洗版记录](../analyses/2026-12-05-near-duplicate-screen/report.md#清洗版数据) | 2026-12-06 从 RTX 3080 实例回收，SHA-256 与实例一致后删除该实例副本 | 其他副本未核验 |
 | 清洗版 ResNet-50 基线 | 本地 `outputs/tsrd_clean/runs/resnet_baseline/20261205T130122133737Z-_1vqy3j0/` 中的 `summary.json`、`config.json`、`history.csv`、`validation_per_class.csv`、`best.pdparams`。见[跑次记录](../runs/20261205T130122133737Z-_1vqy3j0/summary.md) | 已从原实例提取，2026-12-05 五个文件的 SHA-256 均与原实例一致 | 保有本地与原实例副本 |
 | 冻结主干 20 轮 | 本地 `outputs/tsrd_clean/runs/resnet_freeze_backbone/20261206T083010690893Z-iwxpq2va/`，见[跑次记录](../runs/20261206T083010690893Z-iwxpq2va/summary.md) | 已从 RTX 3080 实例提取，2026-12-06 五个文件的 SHA-256 均与实例一致 | 保有本地与实例副本 |
 | 冻结主干 40 轮 | 本地 `outputs/tsrd_clean/runs/resnet_freeze_backbone_epochs_40/20261206T083756881089Z-jpr2yu7g/`，见[跑次记录](../runs/20261206T083756881089Z-jpr2yu7g/summary.md) | 已从 RTX 3080 实例提取，2026-12-06 五个文件的 SHA-256 均与实例一致 | 保有本地与实例副本 |
 | 十二生肖固定划分 | 本地 `signs/` 输入及 `outputs/zodiac/` 派生产物，身份与重建命令见[数据报告](../analyses/2026-12-06-zodiac-dataset/report.md) | 本地可用，未封存 | 未核验 |
+| 十二生肖中止跑次 `20261206T095201018782Z-43zcs30w` | 本地 `outputs/zodiac/t002-interrupted/`，见[跑次记录](../runs/20261206T095201018782Z-43zcs30w/summary.md) | 配置、历史、日志及当时最佳权重已回收，原件仍在实例 | 其他副本未核验 |
+| 十二生肖全量微调 `20261206T100030999864Z-xr666un6` | 本地 `outputs/zodiac/runs/resnet_baseline/20261206T100030999864Z-xr666un6/`，见[跑次记录](../runs/20261206T100030999864Z-xr666un6/summary.md) | 配置、历史、逐类指标、摘要、预算判定和最佳权重已回收，六项 SHA-256 与实例一致 | 保有本地和实例副本 |
+| 十二生肖冻结主干 `20261206T105455071217Z-4aflbp_6` | 本地 `outputs/zodiac/runs/resnet_freeze_backbone/20261206T105455071217Z-4aflbp_6/`，见[跑次记录](../runs/20261206T105455071217Z-4aflbp_6/summary.md) | 六项跑次文件及 `outputs/zodiac/t002/` 中的共享执行状态与日志已回收，SHA-256 与实例一致 | 回收时有本地和实例副本 |

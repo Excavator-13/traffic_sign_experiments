@@ -2,6 +2,8 @@
 
 各自在自己的电脑上训练。**每个正式跑次都用 PaddlePaddle 的 `traffic_signs/training.py` 入口。为保证可比性，请勿用 PyTorch 版跑分工实验。** 先向组长领取同一版代码和已清理的 `zodiac_300.zip`。下面的代码从项目根目录运行。
 
+首轮分工前的 448 长边对照有独立的[执行指引](research/phases/P02/resize-guide.md)。分工实验使用组长根据该对照确定的输入方式。
+
 ## 1. 准备环境和数据
 
 - 使用全组约定的 **PaddlePaddle 2.4.0**。原项目的 [依赖说明](requirements.txt)对应 Python 3.9、Linux x86_64 和 NVIDIA CUDA 11.7 环境。CPU 环境使用对应的 Paddle CPU 包。无法安装该版本时，先把系统、芯片和报错发给组长统一处理。

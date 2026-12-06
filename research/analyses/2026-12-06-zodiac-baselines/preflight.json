@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "d2af50994583ba5261fe48b3e7daa3ccc66d6e281d996d7fa5fc2b720d83685c",
+  "checked_at": "2026-12-06T09:51:58.953818+00:00",
+  "checks": {
+    "resnet_baseline": {
+      "changed_tensor_count": 267,
+      "frozen_check": null,
+      "loss": 2.7072267532348633
+    },
+    "resnet_freeze_backbone": {
+      "changed_tensor_count": 2,
+      "frozen_check": [
+        "fc.bias",
+        "fc.weight"
+      ],
+      "loss": 2.6813902854919434
+    }
+  },
+  "counts": {
+    "test": 660,
+    "train": 3600,
+    "val": 650
+  },
+  "device": "gpu:0",
+  "gpu": "NVIDIA GeForce RTX 3080, 550.90.07, 10240 MiB",
+  "numpy": "1.23.5",
+  "omp_num_threads": "1",
+  "paddle": "2.4.0",
+  "pillow": "9.3.0",
+  "resnet50_weights_sha256": "11c770e30a2c2ac5159cb76b104e86f3ba495cccd813408856995454f7063011",
+  "source": "c92f53b15057b8d9aca171c50087bd93fa8c1a0b",
+  "split_id": "b1e1326f54b34bc686ab21d4a0d350b763afd12976ab34c1b928931e3c5f4ccf",
+  "status": "pass"
+}

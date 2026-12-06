@@ -2,6 +2,7 @@ import csv
 import json
 import random
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +15,7 @@ import paddle
 import paddle.nn.functional as functional
 from PIL import Image, ImageEnhance, ImageOps
 
+from .cached_images import prepare_training_images
 from .configs import BASELINES, EXPERIMENTS, Config, reference_for
 from .data import ARCHIVE, OUTPUT, load_index, write_json
 from .metrics import (
@@ -67,22 +69,36 @@ class WholeImageDataset(paddle.io.Dataset):
         self.size = size
         self.augment = augment
         self.framing = framing
+        self.cached_pixels = None
+
+    def read_pixels(self, member):
+        with self.zipped.open(member) as stream, Image.open(stream) as image:
+            return preprocess(image, self.size, self.augment, self.framing)
+
+    def cache_pixels(self):
+        if self.augment or self.framing:
+            raise ValueError("Cannot cache randomly augmented images")
+        pixels = np.empty((len(self.samples), 3, self.size, self.size), dtype=np.float32)
+        for index, (member, _) in enumerate(self.samples):
+            pixels[index] = self.read_pixels(member)
+        self.cached_pixels = pixels
 
     def __getitem__(self, index):
         member, label = self.samples[index]
-        with self.zipped.open(member) as stream, Image.open(stream) as image:
-            pixels = preprocess(image, self.size, self.augment, self.framing)
+        pixels = self.read_pixels(member) if self.cached_pixels is None else self.cached_pixels[index]
         return pixels, np.int64(label)
 
     def __len__(self):
         return len(self.samples)
 
 
-def loader(zipped, samples, config, train=False):
+def loader(zipped, samples, config, train=False, cache=False):
     dataset = WholeImageDataset(
         zipped, samples, config.image_size,
         augment=train and config.augmentation, framing=train and config.framing_augmentation,
     )
+    if cache:
+        dataset.cache_pixels()
     return paddle.io.DataLoader(
         dataset, batch_size=config.batch_size, shuffle=train, drop_last=False,
         num_workers=0, return_list=True,
@@ -289,13 +305,20 @@ def smoke(archive=ARCHIVE, output=OUTPUT, device=None, check_ablations=False):
             del model, optimizer, scheduler
 
 
-def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progress=True, adaptive_budget=False):
+def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progress=True,
+        adaptive_budget=False, train_max_side=None, cache_validation=False):
     config = EXPERIMENTS[name]
     if seed is not None:
         config = replace(config, seed=seed)
     if adaptive_budget:
         config = replace(config, epochs=BUDGET_LIMIT)
     index = load_index(archive, output)
+    train_archive = index.archive
+    if train_max_side is not None:
+        started = monotonic()
+        print(f"Preparing training images with long edge <= {train_max_side}", flush=True)
+        train_archive, train_inputs = prepare_training_images(index, output, train_max_side)
+        train_inputs["preparation_seconds"] = monotonic() - started
     device = select_device(device)
     seed_all(config.seed)
     model = build_model(config, len(index.labels))
@@ -316,6 +339,10 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
         "device": device,
     }
     budget_checks = []
+    if train_max_side is not None:
+        metadata["train_inputs"] = train_inputs
+    if cache_validation:
+        metadata["validation_inputs"] = {"cache": "memory", "source": "original"}
     if adaptive_budget:
         metadata["adaptive_budget"] = {
             "gates": list(BUDGET_GATES), "limit": BUDGET_LIMIT, "window": BUDGET_WINDOW,
@@ -325,9 +352,15 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
     print(f"{name}: {device}, outputs in {directory}", flush=True)
     best, best_classes, history = None, None, []
 
-    with ZipFile(index.archive) as zipped:
-        train_batches = loader(zipped, index.samples["train"], config, train=True)
-        val_batches = loader(zipped, index.samples["val"], config)
+    with ExitStack() as archives:
+        zipped = archives.enter_context(ZipFile(index.archive))
+        train_zip = zipped if train_max_side is None else archives.enter_context(ZipFile(train_archive))
+        train_batches = loader(train_zip, index.samples["train"], config, train=True)
+        cache_started = monotonic()
+        val_batches = loader(zipped, index.samples["val"], config, cache=cache_validation)
+        if cache_validation:
+            metadata["validation_inputs"]["preparation_seconds"] = monotonic() - cache_started
+            write_json(directory / "config.json", metadata)
         if progress:
             total_batches = len(train_batches)
         for epoch in range(1, config.epochs + 1):
@@ -336,8 +369,8 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
             learning_rate = float(optimizer.get_lr())
             backbone_rate = 0.0 if config.freeze_backbone else learning_rate * config.backbone_lr_scale
             loss_sum, sample_count = 0.0, 0
+            started = last_update = monotonic()
             if progress:
-                started = last_update = monotonic()
                 print(f"{epoch_label}  train  0/{total_batches} batches", flush=True)
             for batch_index, (images, labels) in enumerate(train_batches, start=1):
                 size = images.shape[0]
@@ -352,12 +385,15 @@ def run(name, archive=ARCHIVE, output=OUTPUT, device=None, *, seed=None, progres
                         print(f"{epoch_label}  train  {batch_index}/{total_batches} batches ({fraction:.0%})  "
                               f"train_loss={loss_sum / sample_count:.4f}  ETA~{remaining:.0f}s", flush=True)
                         last_update = now
+            validation_started = monotonic()
             if progress:
                 print(f"{epoch_label}  validating...", flush=True)
             scores, per_class = evaluate(model, val_batches, index.labels)
             result = {
                 "epoch": epoch, "learning_rate": learning_rate, "backbone_learning_rate": backbone_rate,
                 "train_loss": loss_sum / sample_count, **scores,
+                "train_seconds": validation_started - started,
+                "validation_seconds": monotonic() - validation_started,
             }
             history.append(result)
             write_csv(directory / "history.csv", history)
