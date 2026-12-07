@@ -99,4 +99,4 @@ for minimum in (10, 20, 30):
 PY
 ```
 
-回传指标可按上表的实验名和运行 ID，在 `outputs/runs/` 下核对 `summary.json` 与 `validation_per_class.csv`。
+三个 Paddle 跑次的回传指标可按上表的实验名和运行 ID，在 `outputs/runs/` 下核对 `summary.json` 与 `validation_per_class.csv`。第四个跑次的原始回传文件已随旧实现清理，其指标保留于审计表。

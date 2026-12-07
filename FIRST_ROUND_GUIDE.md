@@ -1,6 +1,6 @@
 # 十二生肖首轮实验本机指南
 
-各自在本机使用 PaddlePaddle 训练，统一从 [首轮 Notebook](traffic_sign_experiments.ipynb) 开跑。先向组长确认代码版本和分工编号。
+课程要求使用 PaddlePaddle，本项目统一使用 **PaddlePaddle 2.4.0**。首轮实验从项目根目录的 [首轮 Notebook](traffic_sign_experiments.ipynb) 开跑。先向组长确认代码版本和分工编号。
 
 首轮分工实验统一启用训练图长边 448 和原验证图的预处理缓存。模型输入为 224×224。数据输入的对照证据见 [T003](research/runs/20261206T122906040412Z-ixorcsoh/summary.md)。
 
