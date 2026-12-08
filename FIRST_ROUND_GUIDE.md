@@ -6,6 +6,8 @@
 
 ## 1. 准备数据和环境
 
+沿用首轮 AutoDL 实例时，工作目录为 `/root/autodl-tmp/ai-exp-p03-t001-cell1`。其中已核对的 `outputs/zodiac/zodiac_300.zip` 和 `traffic_signs/` 可直接复用。将本地包含提交 `3ef0bce` 的配对复查 Notebook 同步到该目录，保留首轮 Notebook 副本。沿用首轮的 `/root/miniconda3/bin/python`，启动时设置 `OMP_NUM_THREADS=1`，将 `/root/miniconda3/lib` 前置到 `LD_LIBRARY_PATH`。[首轮实例执行记录](research/runs/2026-12-08-p03-cells2-6/summary.md)
+
 从发布页下载并解压原始数据，让项目根目录下的 `signs/` 直接包含 `train/`、`valid/` 和 `test/`。如果解压到别的位置，把命令中的 `signs` 换成包含这三个目录的路径。[AI Studio 原数据下载页](https://aistudio.baidu.com/datasetdetail/68755)
 
 在项目根目录运行以下命令。脚本只用 Python 标准库，按固定清单复制样本、校验每张原图并生成 `outputs/zodiac/zodiac_300.zip`。如果遇到缺文件或哈希不一致，把报错发给组长。已领取组长提供的固定 ZIP 时，直接把它放在同一输出路径即可。
@@ -33,4 +35,6 @@ python research/analyses/2026-12-06-zodiac-dataset/repack.py signs outputs/zodia
 
 回传消息附上执行人、代码提交及本地改动、机器和 GPU。失败或中断时，回传已有文件和 Notebook 的完整报错。
 
-Notebook 入口的六组调用顺序和中断处理已做模拟核验。GPU 预检和正式训练待在执行机器上验证。
+Notebook 入口的六组调用顺序和中断处理已做模拟核验。2026-12-08 在首轮实例上核对了数据包、训练模块、Paddle 2.4.0、Pillow 9.3.0 和 GPU 基本运算，已检查的条件与首轮一致。整批 Notebook 预检和正式训练待执行，跑次条件可比性以实际回传为准。
+
+2026-12-08 实例执行补记。使用 `screen` 和 Python 运行独立 Notebook 副本中的配对复查单元格。实际入口、预检与回传验收见 [P03-T002 跑次记录](research/runs/2026-12-08-p03-t002-batch-ubsizg7o/summary.md)。

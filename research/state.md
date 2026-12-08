@@ -2,15 +2,13 @@
 
 - 更新时间：2026-12-08
 - 当前阶段：[P03 单因素与组合实验](phases/P03/plan.md)
-- 当前任务：P03-T002 配对多种子复查，范围已确定，待执行。
-- 当前执行者：无。AutoDL 实例核对时无训练进程。
+- 当前任务：P03-T003 GoogLeNet 复查，待执行。
+- 当前执行者：无。P03-T002 已退出，训练产物已回收。
 
 ## 恢复位置
 
-- [P02](phases/P02/plan.md) 已完成。首轮沿用 [D010](decisions.md#d010-首轮采用训练图限长与验证缓存) 的输入方案和 [T003 全量微调参照](runs/20261206T122906040412Z-ixorcsoh/summary.md)。
-- [首轮 Notebook](../traffic_sign_experiments.ipynb) 已与[本机指南](../FIRST_ROUND_GUIDE.md)对齐。数据包身份和本地位置见[数据报告](analyses/2026-12-06-zodiac-dataset/report.md)。
-- 首轮完整指标和候选见[结果记录](runs/2026-12-08-p03-cells2-6/summary.md)，产物均已回收并校验。
+- [首轮筛选](runs/2026-12-08-p03-cells2-6/summary.md)和[配对多种子复查](runs/2026-12-08-p03-t002-batch-ubsizg7o/summary.md)已完成。复查六组已核对配置、逐轮指标和续训判定，保存位置见[产物索引](archives/index.md)。
 
 ## 下一步
 
-按 [D011](decisions.md#d011-优先复查构图增强与关闭增强) 准备配对实验，先安排种子 43、44 的基线。
+按 [D012](decisions.md#d012-在-googlenet-上复查两个增强候选)准备十二生肖 GoogLeNet 基线，随后用同一划分和种子复查关闭增强与构图增强。
