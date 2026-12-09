@@ -71,6 +71,9 @@ for model_name, baseline in BASELINES.items():
         DEFERRED_EXPERIMENTS.add(name)
 
 EXPERIMENTS["resnet_depth_18"] = replace(BASELINES["resnet"], depth=18)
+EXPERIMENTS["resnet_framing_only"] = replace(
+    BASELINES["resnet"], augmentation=False, framing_augmentation=True,
+)
 
 SCRATCH_BASELINE = "resnet_scratch_width_64"
 WIDE_SCRATCH = "resnet_scratch_width_128"

@@ -10,7 +10,8 @@
 | P03-T001 | 首轮单因素筛选 | `completed` | P02、D010 | 核对首轮跑次配置与所用划分，比较前 20 轮最佳值、全程最佳值和实际训练轮数，明确多种子候选 | [首轮 Notebook](../../../traffic_sign_experiments.ipynb)、[本机指南](../../../FIRST_ROUND_GUIDE.md)、[T003 基线](../../runs/20261206T122906040412Z-ixorcsoh/summary.md) |
 | P03-T002 | 对候选做配对多种子复查 | `completed` | P03-T001 | 回收可比较的配对种子结果，记录各候选收益及稳定性 | [配对复查结果](../../runs/2026-12-08-p03-t002-batch-ubsizg7o/summary.md)、[执行指南](../../../FIRST_ROUND_GUIDE.md) |
 | P03-T003 | 建立 GoogLeNet 基线并复查关闭增强与构图增强 | `completed` | P03-T002、D012 | 与同架构基线比较两个候选的前 20 轮最佳验证 Macro-F1 和训练耗时，明确组合候选 | [配对复查结果](../../runs/2026-12-09-p03-t003-batch-wtaswccz/summary.md)、[收尾决定 D013](../../decisions.md#d013-结束-googlenet-增强复查)、[Notebook](../../../traffic_sign_experiments.ipynb) |
-| P03-T004 | 组合试验并选择最终配置 | `todo` | P03-T003 | 汇总可比的验证结果，记录组合与单项的差别和冻结依据 | [后续实验交接](../../../NEXT_ROUND.md) |
+| P03-T004 | 组合试验并选择最终配置 | `todo` | P03-T003、D014 | 回收只开构图增强的配对结果，核对组合与单项的差别，记录配置冻结依据 | [组合决定 D014](../../decisions.md#d014-先验证-resnet-50-只开构图增强)、[Notebook](../../../traffic_sign_experiments.ipynb) |
+| P03-T005 | 在当前输入口径下复查冻结主干 | `todo` | P03-T004、D015 | 回收种子 42 的冻结跑次，与 P02-T003 同预算比较最佳验证 Macro-F1 和同轮 Top-1 | [冻结对照决定 D015](../../decisions.md#d015-补跑当前输入口径下的冻结主干对照) |
 
 P03-T001 已回收并核对[首轮全部跑次](../../runs/2026-12-08-p03-cells2-6/summary.md)，多种子复查范围见 [D011](../../decisions.md#d011-优先复查构图增强与关闭增强)。
 
