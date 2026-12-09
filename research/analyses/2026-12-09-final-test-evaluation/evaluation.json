@@ -1,0 +1,72 @@
+{
+  "aggregate": {
+    "macro_f1": {
+      "max": 0.9397143058730674,
+      "mean": 0.9381058984676002,
+      "min": 0.9365321234920052
+    },
+    "seeds": 3,
+    "top1": {
+      "max": 0.9393939393939394,
+      "mean": 0.937878787878788,
+      "min": 0.9363636363636364
+    }
+  },
+  "archive": "outputs/zodiac/zodiac_300.zip",
+  "archive_sha256": "d2af50994583ba5261fe48b3e7daa3ccc66d6e281d996d7fa5fc2b720d83685c",
+  "counts": {
+    "test": 660,
+    "train": 3600,
+    "val": 650
+  },
+  "device": "gpu:0",
+  "paddle": "2.4.0",
+  "seeds": {
+    "42": {
+      "best_epoch": 20,
+      "per_class_csv": "seed42_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/runs/resnet_no_aug/20261208T012446907306Z-9dzqs4sf",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.20319439859101265,
+        "macro_f1": 0.9365321234920052,
+        "macro_precision": 0.9390049147520063,
+        "macro_recall": 0.9363636363636364,
+        "top1": 0.9363636363636364
+      },
+      "validation_macro_f1": 0.9553661678871678,
+      "weights_sha256": "8ea721a60b1c5c07215daf8ef7a0d22e8d762a656d40df437678abb06b837592"
+    },
+    "43": {
+      "best_epoch": 14,
+      "per_class_csv": "seed43_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/p03-t002/batch.ubsizg7o/runs/resnet_no_aug/20261208T125105323493Z-uitwh434",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.18004522987387397,
+        "macro_f1": 0.9397143058730674,
+        "macro_precision": 0.9412631803142508,
+        "macro_recall": 0.9393939393939393,
+        "top1": 0.9393939393939394
+      },
+      "validation_macro_f1": 0.9570366787009518,
+      "weights_sha256": "53bbc614d30a5fede99946759670be421177fa4cab0a883c3338109c069c40cd"
+    },
+    "44": {
+      "best_epoch": 8,
+      "per_class_csv": "seed44_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/p03-t002/batch.ubsizg7o/runs/resnet_no_aug/20261208T131643881237Z-92p555z4",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.20188165776657335,
+        "macro_f1": 0.9380712660377283,
+        "macro_precision": 0.939999402163429,
+        "macro_recall": 0.9378787878787879,
+        "top1": 0.9378787878787879
+      },
+      "validation_macro_f1": 0.9491021817227135,
+      "weights_sha256": "ef7e0b20220df5b2df2f71e0781e6ea5a2c717a73991c360ad1d2693c9cb8cf0"
+    }
+  },
+  "split_id": "b1e1326f54b34bc686ab21d4a0d350b763afd12976ab34c1b928931e3c5f4ccf"
+}

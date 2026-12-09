@@ -1,0 +1,78 @@
+{
+  "aggregate": {
+    "macro_f1": {
+      "max": 0.9501253925363439,
+      "mean": 0.9406103284649149,
+      "min": 0.9277399141423665
+    },
+    "seeds": 3,
+    "top1": {
+      "max": 0.95,
+      "mean": 0.9404040404040405,
+      "min": 0.9272727272727272
+    }
+  },
+  "archive": "outputs/zodiac/zodiac_300.zip",
+  "archive_sha256": "d2af50994583ba5261fe48b3e7daa3ccc66d6e281d996d7fa5fc2b720d83685c",
+  "counts": {
+    "test": 660,
+    "train": 3600,
+    "val": 650
+  },
+  "device": "gpu:0",
+  "paddle": "2.4.0",
+  "seeds": {
+    "42": {
+      "augmentation": true,
+      "best_epoch": 10,
+      "framing_augmentation": false,
+      "per_class_csv": "seed42_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/p04-t002/runs/resnet_baseline/20261206T122906040412Z-ixorcsoh",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.2003006089817394,
+        "macro_f1": 0.9277399141423665,
+        "macro_precision": 0.9303615162884887,
+        "macro_recall": 0.9272727272727272,
+        "top1": 0.9272727272727272
+      },
+      "validation_macro_f1": 0.950775190217101,
+      "weights_sha256": "c4d9bbac07fe3f0868d6b349228cbaf26921d96904de739a57037f43625e494b"
+    },
+    "43": {
+      "augmentation": true,
+      "best_epoch": 15,
+      "framing_augmentation": false,
+      "per_class_csv": "seed43_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/p03-t002/batch.ubsizg7o/runs/resnet_baseline/20261208T122145587221Z-7mejfri5",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.16465822785641207,
+        "macro_f1": 0.9501253925363439,
+        "macro_precision": 0.951630086787278,
+        "macro_recall": 0.9499999999999998,
+        "top1": 0.95
+      },
+      "validation_macro_f1": 0.9523158358295283,
+      "weights_sha256": "16ae27607b1c708109375670cc01099201db18d280518d6bf8e2d04324fe81c5"
+    },
+    "44": {
+      "augmentation": true,
+      "best_epoch": 16,
+      "framing_augmentation": false,
+      "per_class_csv": "seed44_per_class.csv",
+      "run_dir": "outputs/zodiac_cap448/p03-t002/batch.ubsizg7o/runs/resnet_baseline/20261208T123627847915Z-4tuiut7z",
+      "scores": {
+        "covered_categories": 12,
+        "loss": 0.1969195544719696,
+        "macro_f1": 0.9439656787160344,
+        "macro_precision": 0.9455043850423777,
+        "macro_recall": 0.9439393939393937,
+        "top1": 0.943939393939394
+      },
+      "validation_macro_f1": 0.9490724187001879,
+      "weights_sha256": "40ac05d78d4b3287f32afa9a6b215289dbb5eefdb209e0074842c2b971b22391"
+    }
+  },
+  "split_id": "b1e1326f54b34bc686ab21d4a0d350b763afd12976ab34c1b928931e3c5f4ccf"
+}
