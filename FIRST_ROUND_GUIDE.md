@@ -23,7 +23,7 @@ python research/analyses/2026-12-06-zodiac-dataset/repack.py signs outputs/zodia
 
 从项目根目录打开 [实验 Notebook](traffic_sign_experiments.ipynb)，选择准备好的 PaddlePaddle 2.4.0 内核。直接运行「配对多种子复查」下的一个代码单元格。它会先核对数据包、划分和 GPU，再依次跑完六组。
 
-单元格会显示进度和批次目录，路径为 `outputs/zodiac_cap448/p03-t002/batch.*/`。若预检失败或训练中断，保留原批次。修正问题后在 `jobs` 中保留未完成的跑次，再运行同一格。每次启动都会创建独立目录，跑次目录中有 `summary.json` 即表示训练完成。
+单元格会显示进度和批次目录，路径为 `outputs/zodiac_cap448/p03-t002/batch.*/`。若预检失败或训练中断，保留原批次。修正问题后把 `traffic_signs/batches.py` 中的 `PAIRED_SEEDS` 改成剩余跑次，再运行同一格。每次启动都会创建独立目录，跑次目录中有 `summary.json` 即表示训练完成。
 
 ## 3. 训练停止条件
 

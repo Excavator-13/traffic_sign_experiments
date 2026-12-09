@@ -1,1 +1,1 @@
-"""Whole-image traffic sign classification experiments for AI Studio."""
+"""Whole-image twelve-zodiac classification experiments for AI Studio."""

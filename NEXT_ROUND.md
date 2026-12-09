@@ -1,6 +1,6 @@
 # 十二生肖实验交接
 
-当前进度见[研究状态](research/state.md)，任务与验收见 [P03 阶段计划](research/phases/P03/plan.md)。首轮各自在本机运行分工对应的 [Notebook](traffic_sign_experiments.ipynb) 单元格，环境与回传见[本机指南](FIRST_ROUND_GUIDE.md)。
+当前进度见[研究状态](research/state.md)，任务与验收见 [P03 阶段计划](research/phases/P03/plan.md)。首轮按 [Notebook](traffic_sign_experiments.ipynb) 中的配置单元格运行，环境与回传见[本机指南](FIRST_ROUND_GUIDE.md)。
 
 首批基线已完成。首轮分工统一启用训练图长边 448 和原验证图的预处理缓存。ResNet-50 的同输入参照是 [T003 全量微调](research/runs/20261206T122906040412Z-ixorcsoh/summary.md)，比较时先对齐前 20 轮。
 
