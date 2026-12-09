@@ -1,4 +1,0 @@
-# 确认镜像是 Linux x86_64、Python 3.9，且 CUDA 11.7 和 cuDNN 兼容
-
-python -m pip install paddlepaddle-gpu==2.4.0.post117 numpy==1.19.5 Pillow==8.2.0 protobuf==3.20.0 \
-  -f https://www.paddlepaddle.org.cn/whl/linux/mkl/avx/stable.html
