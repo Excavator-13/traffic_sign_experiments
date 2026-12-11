@@ -27,7 +27,11 @@ from .metrics import (
 MEAN = np.array([0.485, 0.456, 0.406], dtype="float32")
 STD = np.array([0.229, 0.224, 0.225], dtype="float32")
 PADDING = (124, 116, 104)
-CLASSIFIER_HEADS = {"resnet": ("fc",), "googlenet": ("_fc_out", "_out1", "_out2")}
+CLASSIFIER_HEADS = {
+    "resnet": ("fc",),
+    "googlenet": ("_fc_out", "_out1", "_out2"),
+    "densenet": ("out",),
+}
 
 
 def frame_image(width, height, size, jitter):
@@ -114,6 +118,10 @@ def build_model(config, category_count, load_pretrained=True):
     elif config.model == "googlenet":
         model = paddle.vision.models.googlenet(pretrained=pretrained)
         pool_name = "_pool_5"
+    elif config.model == "densenet":
+        factory = getattr(paddle.vision.models, f"densenet{config.depth}")
+        model = factory(pretrained=pretrained)
+        pool_name = "pool2d_avg"
     else:
         raise ValueError(f"Unknown model: {config.model}")
 
@@ -122,7 +130,7 @@ def build_model(config, category_count, load_pretrained=True):
         if not isinstance(head, paddle.nn.Linear):
             raise RuntimeError(f"Paddle {paddle.__version__}: expected {config.model}.{name} to be Linear")
         classifier = paddle.nn.Linear(head.weight.shape[0], category_count)
-        if config.model == "resnet" and config.head_dropout is not None:
+        if config.model in ("resnet", "densenet") and config.head_dropout is not None:
             classifier = paddle.nn.Sequential(paddle.nn.Dropout(p=config.head_dropout), classifier)
         setattr(model, name, classifier)
     model.num_classes = category_count

@@ -8,7 +8,7 @@ from time import monotonic
 from .cached_images import prepare_training_images, sha256
 from .configs import EXPERIMENTS
 from .data import load_index, write_json
-from .notebook import ARCHIVE, ARCHIVE_SHA256, OUTPUT, SPLIT_ID
+from .notebook import ARCHIVE, ARCHIVE_SHA256, OUTPUT, SEED, SPLIT_ID
 from .training import run, select_device
 
 PAIRED_SEEDS = [
@@ -118,3 +118,11 @@ def run_freeze_backbone_check(jobs=None):
     """ResNet-50 frozen-backbone check with a fixed 20-epoch budget."""
 
     return run_batch("p03-t005", jobs or FREEZE_BACKBONE_JOBS, adaptive_budget=False)
+
+
+def run_densenet_exploration(seed=SEED, *, device="gpu:0"):
+    """Compare DenseNet-121 with the matching no-augmentation ResNet-50 run."""
+
+    return run_batch(
+        "densenet-exploration", [("densenet_no_aug", seed)], adaptive_budget=False, device=device,
+    )
